@@ -5,7 +5,7 @@
 // of the fictional Straw Hat Pirates from the manga and anime series One Piece. //
 
 
-// declaring variables
+// sun and cloud variables
 let cloudX = 800
 let circleX = 100
 
@@ -20,6 +20,10 @@ let img3;
 
 // pregame skyfish image variable
 let img4;
+
+// variable indicating current state of game
+let gameState = 'game';
+// 0 = game, 1 = win, 2 = loss
 
 async function setup()
 {
@@ -41,15 +45,33 @@ async function setup()
 
 function draw()
 {
-  lostGameScreen();
+  preGameScreen();
+  if (gameState == 0);
+  {
+    gameScreen();
+  }
+ if (gameState == 1)
+  {
+    wonGameScreen();
+  }
+  else
+ {
+   preGameScreen();
+ }
+  print(gameState);
 }
 
 function keyPressed()
 {
-  if (key === ' ') {
-    gameScreenBackground();
-  }
-}
+  if (key === ' ')
+    {
+      gameState++;
+      if (gameState > 3)
+        {
+        gameState = 0;
+        }
+    }
+  } 
 
 function pregameScreen()
 {
@@ -209,7 +231,6 @@ function gameScreenBackground()
   imageMode(CENTER);
   image(img2, mouseX, mouseY);
 
-
 // cloud movement speed variable + playing with booleans
   if (mouseIsPressed === true) {
     cloudX  = cloudX - 195;
@@ -222,17 +243,6 @@ function gameScreenBackground()
 // skyfish image
   imageMode(CENTER);
   image(img, 400 - x * 2, 765 - y *.5, 90, 90);
-
-// sketch running time variable
-  let s = millis() / 1000;
-
-// runtime text format
-  textAlign(CENTER, CENTER);
-  textSize(35);
-  textFont('Papyrus');
-
-// sketch runtime text display
-  text(`Running Time: ${nf(s, 1, 1)} S`, 200, 750, 810);
 }
 
 function lostGameScreen()

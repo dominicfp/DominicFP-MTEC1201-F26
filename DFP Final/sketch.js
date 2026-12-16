@@ -12,15 +12,19 @@ let index = 0
 
 let wordArray = ["The", "One", "Piece", "Is", "Real"];
 
-let cloudClass = new Cloud(90, 85, 120);
+let cloudClass1;
+let cloudClass2;
+let cloudClass3;
 
 async function setup()
 {
-// canvas size
 createCanvas(800, 800);
 
-// call marine logo image
-img2 = await loadImage ('bird.png');
+img2 = await loadImage ('png-assets/bird.png');
+
+cloudClass1 = new Cloud(625, 90, 185);
+cloudClass2 = new Cloud(625, 180, 238);
+cloudClass3 = new Cloud(625, 270, 300);
 }
 
 
@@ -28,9 +32,9 @@ function draw()
 {
 backGround();
 thousandSunny();
-
-
-
+cloudClass1.display();
+cloudClass2.display();
+cloudClass3.display();
 fill (235, 64, 52);
 textSize(35);
 text(wordArray[0], 12, 200);
@@ -110,15 +114,3 @@ function clouds()
  // ellipse (cloudX - 25, 270, 300, 30);
 }
 
-class Cloud {
-  constructor(625, y, size) {
-    this.x = 625;
-    this.y = y;
-    this.size = size;
-  }
-
-  display() {
-    fill(255, 255, 255);
-    ellipse(this.x, this.y, this.size, this.size / 2);
-  }
-}

@@ -32,23 +32,29 @@ function draw()
 {
 backGround();
 thousandSunny();
-cloudClass1.display();
-cloudClass2.display();
-cloudClass3.display();
+
+//cloudClass1.display();
+//cloudClass2.display();
+//cloudClass3.display();
+
 fill (235, 64, 52);
 textSize(35);
 text(wordArray[0], 12, 200);
+
+//for (let circleX = 800; circleX > 0; circleX -= 10) {
+ (circleX, 100, 120);
 }
 
+
 function mousePressed()
-{
-loop();
-index = index + 1;
-if (index == 4)
-{
-index = 0;
-}
-}
+
+//loop();
+//index = index + 1;
+//if (index == 4)
+//{
+//  index = 0;
+//}
+//}
 
 function backGround()
 {
@@ -114,3 +120,12 @@ function clouds()
  // ellipse (cloudX - 25, 270, 300, 30);
 }
 
+function mousePressed()
+{
+loop();
+index = index + 1;
+if (index == word.length)
+{
+index = 0;
+}
+}
